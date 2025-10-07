@@ -1,0 +1,6 @@
+package internal
+
+var (
+	version = "dev"  // set by build flag -X internal.version=...
+	commit  = "none" // set by build flag -X internal.commit=...
+)
