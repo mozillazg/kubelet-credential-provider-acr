@@ -6,6 +6,8 @@ import (
 	"github.com/mozillazg/kubelet-credential-provider-acr/internal"
 	"github.com/sirupsen/logrus"
 	"os"
+	"os/signal"
+	"syscall"
 )
 
 type Options struct {
@@ -31,7 +33,8 @@ func main() {
 	logger.SetFormatter(&logrus.TextFormatter{
 		FullTimestamp: true,
 	})
-	ctx := internal.SetupSignalHandler(context.Background())
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
 	plugin := internal.NewExecPlugin().
 		WithRoleArn(opts.RoleArn).
@@ -44,7 +47,11 @@ func main() {
 		logger.Fatalf("error: %v", err)
 	}
 
-	if err := plugin.Provide(ctx, os.Stdin, os.Stdout); err != nil {
-		logger.Fatalf("error: %v", err)
-	}
+	go func() {
+		defer stop()
+		if err := plugin.Provide(ctx, os.Stdin, os.Stdout); err != nil {
+			logger.Fatalf("error: %v", err)
+		}
+	}()
+	<-ctx.Done()
 }

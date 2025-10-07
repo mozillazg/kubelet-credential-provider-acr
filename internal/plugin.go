@@ -81,7 +81,14 @@ func (e *ExecPlugin) getCredentials(req *v1.CredentialProviderRequest) (*v1.Cred
 	var err error
 	switch {
 	case len(req.ServiceAccountToken) > 0:
-		ramCred, err = e.getRamCredWithServiceAccountToken(req.Image, req.ServiceAccountToken, req.ServiceAccountAnnotations)
+		// TODO: remove it
+		// use token file instead of token string
+		tmpFile, err := newTempFile(req.ServiceAccountToken)
+		if err != nil {
+			return nil, fmt.Errorf("create temp file for service account token failed: %w", err)
+		}
+		defer os.Remove(tmpFile.Name())
+		ramCred, err = e.getRamCredWithServiceAccountToken(req.Image, tmpFile.Name(), req.ServiceAccountAnnotations)
 	default:
 		ramCred, err = e.getRamCredWithoutServiceAccountToken(req.Image)
 	}
@@ -196,4 +203,22 @@ func getRegion(parentCtx context.Context, timeout time.Duration) (string, error)
 	ctx, cancel := context.WithTimeout(parentCtx, timeout)
 	defer cancel()
 	return ecsmetadata.DefaultClient.GetRegionId(ctx)
+}
+
+// TODO: remove this function when provider support token string
+func newTempFile(content string) (*os.File, error) {
+	tmpFile, err := os.CreateTemp("", "kubelet-credential-provider-acr-")
+	if err != nil {
+		return nil, err
+	}
+	if _, err := tmpFile.WriteString(content); err != nil {
+		tmpFile.Close()
+		os.Remove(tmpFile.Name())
+		return nil, err
+	}
+	if err := tmpFile.Close(); err != nil {
+		os.Remove(tmpFile.Name())
+		return nil, err
+	}
+	return tmpFile, nil
 }
