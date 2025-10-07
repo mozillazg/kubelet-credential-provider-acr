@@ -28,7 +28,7 @@ test:
 .PHONY: lint
 lint: vendor
 	go vet ./...
-	gofmt -s -w ./...
+	gofmt -s -w ./internal/
 
 
 .PHONY: vendor
