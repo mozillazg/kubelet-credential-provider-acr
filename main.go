@@ -19,7 +19,7 @@ var opts Options
 
 func setupFlags() {
 	flag.StringVar(&opts.RoleArn, "role-arn", "", "The ARN of the RAM role to assume.")
-	flag.StringVar(&opts.OidcArn, "oidc-arn", "", "The ARN of the OIDC provider.")
+	flag.StringVar(&opts.OidcArn, "oidc-provider-arn", "", "The ARN of the OIDC provider.")
 	flag.StringVar(&opts.Region, "region", "", "The region to use.")
 	flag.StringVar(&opts.StsEndpoint, "sts-endpoint", "", "The STS endpoint to use.")
 	flag.Parse()
