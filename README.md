@@ -3,6 +3,8 @@
 A [kubelet image credential provider](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider/) 
 for Alibaba Cloud Container Registry(ACR).
 
+**Status: Experimental. For testing only; it may break your cluster.**
+
 ## Installation
 
 1. Download the latest release from the [Releases](https://github.com/mozillazg/kubelet-credential-provider-acr/releases) page.
@@ -13,7 +15,7 @@ for Alibaba Cloud Container Registry(ACR).
 In order to use this provider, the kubelet expects two flags to be set:
 
 * `--image-credential-provider-config` - the path to the credential provider plugin config file, 
-  such as `/etc/kubernetes/kubelet_credential-provider-config.yaml`.
+  such as `/etc/kubernetes/kubelet-credential-provider-config.yaml`.
 * `--image-credential-provider-bin-dir` - the path to the directory where credential provider plugin binaries are located,
   such as `/usr/local/bin`.
 
@@ -24,7 +26,7 @@ There are multiple ways to configure the provider retrieve credentials for ACR.
 You can configure the provider to use the RAM Role associated with the ECS instance where the kubelet is running.
 
 1. Ensure the RAM Role has the required permissions (see below).
-2. Create a config file like `/etc/kubernetes/kubelet_credential-provider-config.yaml` with the following content:
+2. Create a config file like `/etc/kubernetes/kubelet-credential-provider-config.yaml` with the following content:
 
 ```yaml
 apiVersion: kubelet.config.k8s.io/v1
@@ -64,7 +66,7 @@ You can also configure the provider to use
             "<oidc_issuer_url>"   // replace with your OIDC issuer URL
           ],
           "oidc:aud": [
-            "kubelet-credential-provider-acr"
+            "sts.aliyuncs.com"
           ]
         },
         "StringLike": {
@@ -78,7 +80,7 @@ You can also configure the provider to use
 }
 ```
 
-3. Create a config file like `/etc/kubernetes/kubelet_credential-provider-config.yaml` with the following content:
+3. Create a config file like `/etc/kubernetes/kubelet-credential-provider-config.yaml` with the following content:
 
 ```yaml
 apiVersion: kubelet.config.k8s.io/v1
@@ -95,7 +97,7 @@ providers:
       # optional, you can also set it via service account annotation
       - --role-arn=acs:ram::1***:role/r-***  
     tokenAttributes:
-      serviceAccountTokenAudience: "kubelet-credential-provider-acr"
+      serviceAccountTokenAudience: "sts.aliyuncs.com"
       cacheType: "ServiceAccount"
       requireServiceAccount: true
       optionalServiceAccountAnnotationKeys:

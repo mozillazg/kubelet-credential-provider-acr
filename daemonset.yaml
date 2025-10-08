@@ -1,0 +1,73 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kubelet-credential-provider-acr
+
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: kubelet-credential-provider-acr
+  namespace: kubelet-credential-provider-acr
+spec:
+  selector:
+    matchLabels:
+      name: kubelet-credential-provider-acr
+  updateStrategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        name: kubelet-credential-provider-acr
+    spec:
+      mountServiceAccountToken: false
+      hostNetwork: true
+      hostPID: true
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+        - key: node-role.kubernetes.io/master
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: kubelet-credential-provider-acr
+          image: quay.io/mozillazg/kubelet-credential-provider-acr:latest
+          imagePullPolicy: Always
+          env:
+            - name: AUTH_TYPE
+              value: ServiceAccount # or IMDS
+            - name: OIDC_PROVIDER_ARN
+              value: "acs:ram::1***:oidc-provider/ack-rrsa-c***" # replace with your OIDC provider ARN
+            - name: ROLE_ARN
+              value: "acs:ram::1***:role/r-***" # replace with your RAM role ARN
+          resources:
+            limits:
+              memory: 30Mi
+            requests:
+              cpu: 50m
+              memory: 20Mi
+          securityContext:
+            runAsUser: 0
+            privileged: true
+          volumeMounts:
+            - name: etc
+              mountPath: /host/etc/kubernetes
+            - name: bin
+              mountPath: /host/usr/local/bin
+            - name: var
+              mountPath: /host/var/lib/kubelet
+      volumes:
+        - name: etc
+          hostPath:
+            path: /etc/kubernetes
+            type: DirectoryOrCreate
+        - name: bin
+          hostPath:
+            path: /usr/local/bin
+            type: DirectoryOrCreate
+        - name: var
+          hostPath:
+            path: /var/lib/kubelet
+            type: DirectoryOrCreate

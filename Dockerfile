@@ -9,6 +9,7 @@ FROM debian:bookworm-slim
 WORKDIR /app
 COPY --from=builder /app/kubelet-credential-provider-acr /app/
 COPY entrypoint.sh /app/
+RUN chmod +x /app/entrypoint.sh
 
 USER 0
 
