@@ -80,8 +80,8 @@ github.com/modern-go/reflect2 v1.0.1/go.mod h1:bx2lNnkwVCuqBIxFjflWJWanXIb3Rllmb
 github.com/modern-go/reflect2 v1.0.2/go.mod h1:yWuevngMOJpCy52FWWMvUC8ws7m/LJsjYzDa0/r8luk=
 github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee h1:W5t00kpgFdJifH4BDsTlE89Zl93FEloxaWZfGcifgq8=
 github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee/go.mod h1:yWuevngMOJpCy52FWWMvUC8ws7m/LJsjYzDa0/r8luk=
-github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.0 h1:xAm1Brw+Etw9MEK6prHHf5l3mbVV1PxOgRtOhHh9i6U=
-github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.0/go.mod h1:mLsTFHuvtN2txCSVqdPu+8ySFOqI7GFrr8AkldqxOik=
+github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.1 h1:vROka81szocbm4KnpZItm0f80XfWvoGEX/J5k6+KjoE=
+github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.1/go.mod h1:mLsTFHuvtN2txCSVqdPu+8ySFOqI7GFrr8AkldqxOik=
 github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e h1:fD57ERR4JtEqsWbfPhv4DMiApHyliiK5xCTNVSPiaAs=
 github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e/go.mod h1:zD1mROLANZcx1PVRCS0qkT7pwLkGfwJo4zjcN/Tysno=
 github.com/phuslu/lru v1.0.18 h1:ioKRYLym7nv6UmaKHXSR0Z8s2KCEra+mcWcn9zXQnlM=
