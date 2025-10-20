@@ -8,7 +8,7 @@ require (
 	github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.19.0
 	github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.9
 	github.com/aliyun/credentials-go v1.4.7
-	github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.0
+	github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.1
 	github.com/sirupsen/logrus v1.9.3
 	k8s.io/apimachinery v0.34.1
 	k8s.io/kubelet v0.34.1
