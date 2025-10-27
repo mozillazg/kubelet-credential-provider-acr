@@ -2,7 +2,7 @@ module github.com/mozillazg/kubelet-credential-provider-acr
 
 go 1.24.0
 
-toolchain go1.24.7
+toolchain go1.25.3
 
 require (
 	github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.19.0
