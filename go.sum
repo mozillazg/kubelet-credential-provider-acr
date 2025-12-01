@@ -1,7 +1,7 @@
-github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.19.0 h1:vwv/agiYvAl9mbZJVlj+APq/g5X2eDOFJP1z22wHxWI=
-github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.19.0/go.mod h1:tnM3BJf7FxRkymr4KI9hb0YfHeU+IjH79rKs9frzKXw=
-github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.9 h1:LW8G8Zf9R6+F0ZpV1FLimv2rVaBRRX+mR1b6N6vIpJc=
-github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.9/go.mod h1:QM3VKYNyD5thMEWqKef+uOfpNmZG7RjG7wOsCdavj9w=
+github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.20.0 h1:LU830/Tuj5c6xSpEjyrymfY5fGInchwMWRp1aSBXbS8=
+github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.20.0/go.mod h1:XPLlCbtg9ajYOsp4nuW/VLcOFOT5bPqtzwhF5rgJ6Eg=
+github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.10 h1:03PGMqfdIoNIuiBy1XNLnXHbZOgkWEZdOK1q7zAjw/I=
+github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.10/go.mod h1:QM3VKYNyD5thMEWqKef+uOfpNmZG7RjG7wOsCdavj9w=
 github.com/alibabacloud-go/alibabacloud-gateway-spi v0.0.2/go.mod h1:sCavSAvdzOjul4cEqeVtvlSaSScfNsTQ+46HwlTL1hc=
 github.com/alibabacloud-go/alibabacloud-gateway-spi v0.0.4 h1:iC9YFYKDGEy3n/FtqJnOkZsene9olVspKmkX5A2YBEo=
 github.com/alibabacloud-go/alibabacloud-gateway-spi v0.0.4/go.mod h1:sCavSAvdzOjul4cEqeVtvlSaSScfNsTQ+46HwlTL1hc=
