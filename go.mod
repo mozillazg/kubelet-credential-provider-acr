@@ -5,8 +5,8 @@ go 1.24.0
 toolchain go1.24.7
 
 require (
-	github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.19.0
-	github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.9
+	github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.20.0
+	github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.10
 	github.com/aliyun/credentials-go v1.4.7
 	github.com/mozillazg/docker-credential-acr-helper/pkg/acr v0.2.0
 	github.com/sirupsen/logrus v1.9.3
